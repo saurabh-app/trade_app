@@ -13,7 +13,8 @@ This application includes two main screens:
 ### 🔹 Watchlist Screen
 
 * Displays list of stocks
-* Shows:<img width="625" height="925" alt="image" src="https://github.com/user-attachments/assets/31b78e56-1415-480c-923f-32ea063d02e8" />
+* Shows:<img width="628" height="923" alt="image" src="https://github.com/user-attachments/assets/2b39a26f-0d63-4eaa-826d-4a7f98eb6f27" />
+ <img width="625" height="925" alt="image" src="https://github.com/user-attachments/assets/31b78e56-1415-480c-923f-32ea063d02e8" />
 
 
   * Stock name
