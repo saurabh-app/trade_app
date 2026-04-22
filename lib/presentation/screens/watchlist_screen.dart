@@ -39,33 +39,27 @@ class WatchlistScreen extends StatelessWidget {
               child: BlocBuilder<WatchlistBloc, WatchlistState>(
                 builder: (context, state) {
                   return ListView.builder(
-  itemCount: state.stocks.length,
-  itemBuilder: (context, index) {
-    final stock = state.stocks[index];
+                    itemCount: state.stocks.length,
+                    itemBuilder: (context, index) {
+                      final stock = state.stocks[index];
 
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => BlocProvider.value(
-              value: context.read<WatchlistBloc>(),
-              child: const EditWatchlistScreen(),
-            ),
-          ),
-        );
-      },
-      child: StockItem(stock: stock),
-    );
-  },
-);
-                  // return ListView.builder(
-                  //   itemCount: state.stocks.length,
-                  //   itemBuilder: (context, index) {
-                  //     final stock = state.stocks[index];
-                  //     return StockItem(stock: stock);
-                  //   },
-                  // );
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (_) => BlocProvider.value(
+                                    value: context.read<WatchlistBloc>(),
+                                    child: const EditWatchlistScreen(),
+                                  ),
+                            ),
+                          );
+                        },
+                        child: StockItem(stock: stock),
+                      );
+                    },
+                  );
                 },
               ),
             ),
@@ -75,6 +69,7 @@ class WatchlistScreen extends StatelessWidget {
     );
   }
 }
+
 Widget _buildTabs() {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -83,15 +78,12 @@ Widget _buildTabs() {
         // Active Tab
         Column(
           children: const [
-            Text(
-              "Watchlist 1",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text("Watchlist 1", style: TextStyle(fontWeight: FontWeight.bold)),
             SizedBox(height: 4),
             SizedBox(
               width: 80,
               child: Divider(thickness: 2, color: Colors.black),
-            )
+            ),
           ],
         ),
 
@@ -117,7 +109,7 @@ Widget _buildTabs() {
               Text("Sort by"),
             ],
           ),
-        )
+        ),
       ],
     ),
   );
@@ -143,15 +135,9 @@ Widget _buildHeader() {
             SizedBox(height: 4),
             Row(
               children: [
-                Text(
-                  "1,225.55",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
+                Text("1,225.55", style: TextStyle(fontWeight: FontWeight.bold)),
                 SizedBox(width: 6),
-                Text(
-                  "+144.50 (13.3%)",
-                  style: TextStyle(color: Colors.green),
-                ),
+                Text("+144.50 (13.3%)", style: TextStyle(color: Colors.green)),
               ],
             ),
           ],
@@ -173,10 +159,7 @@ Widget _buildHeader() {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 SizedBox(width: 6),
-                Text(
-                  "-13.50 (-0.02%)",
-                  style: TextStyle(color: Colors.red),
-                ),
+                Text("-13.50 (-0.02%)", style: TextStyle(color: Colors.red)),
               ],
             ),
           ],
